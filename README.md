@@ -1,6 +1,6 @@
 # Swap2-Native-Mali
 
-[**G35R1 · APK Android ARM64**](https://github.com/veronezz/Swap2-Native-Mali/releases/tag/v0.2.5.36-beta) · [**Releases Mali**](https://github.com/veronezz/Swap2-Native-Mali/releases) · [Histórico V1–G35R1](mali-g35/CHANGELOG.md) · [Fontes e testes](mali-g35/) · [Guia de overlays](mali-g35/OVERLAYS.md)
+[**G35R1 · APK Android ARM64**](https://github.com/veronezz/Swap2-Native-Mali/releases/tag/v0.2.5.36-beta) · [**Gerador de overlays G35R1**](https://github.com/veronezz/Swap2-Native-Mali/releases/download/v0.2.5.36-beta/Mali35-Overlay-Tools.zip) · [**Releases Mali**](https://github.com/veronezz/Swap2-Native-Mali/releases) · [Histórico V1–G35R1](mali-g35/CHANGELOG.md) · [Fontes e testes](mali-g35/) · [Guia de overlays](mali-g35/OVERLAYS.md)
 
 Fork experimental de [Swap2-Native](https://github.com/mamcjr/Swap2-Native) para GPUs Arm Mali em Android ARM64.
 
@@ -13,6 +13,8 @@ Fork experimental de [Swap2-Native](https://github.com/mamcjr/Swap2-Native) para
 A execução de 15/12/2026 confirmou a união dos overlays e a espera a cada 12 partes. Houve quedas de FPS e alerta térmico. A sessão terminou por ação do usuário. Os resultados em Snapdragon abaixo são do projeto original.
 
 ## Instalação e atualizações
+
+Cada atualização Mali deve trazer o APK e o ZIP de ferramentas de overlays na mesma página. Quem já tem a pasta compatível pode usar `python overlay35.py --verificar`. Para montar a pasta pela primeira vez, use os arquivos locais indicados no [guia](mali-g35/OVERLAYS.md). Consulte a [lista de publicação](RELEASE-MALI.md) para preparar uma nova versão.
 
 Use a página de [releases deste fork](https://github.com/veronezz/Swap2-Native-Mali/releases) e confira as notas da versão. Guarde um backup dos saves. O pacote Mali é `com.swap2maliv1`. O APK G35 original foi gerado antes da mudança do atualizador. A primeira migração para uma compilação com o novo atualizador é manual e requer a mesma assinatura. As próximas versões devem usar tags numéricas crescentes, como `v0.2.5.36-beta`.
 
