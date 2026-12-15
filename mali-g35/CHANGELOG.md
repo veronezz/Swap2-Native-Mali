@@ -76,3 +76,10 @@ No quadro 3111, 21.688 dos 21.992 ms foram contabilizados na criação de uma pi
 Mali-G615 MC6, Valhall Fix v3. A sessão 001350 registrou merged=1 e PART_WAIT=12. Preparação de 89 chaves selecionadas entre 4.014 disponíveis. Em 3.363 amostras da parte 12, a mediana da espera foi 34,18 ms. O tempo da parte 8 da G34R1 mede outro ponto da fila. A geração de quadros foi ligada durante o teste e houve alerta térmico. O usuário encerrou a sessão. Falta comparar A e B na mesma rota.
 
 O gerador agora verifica instalações existentes sem exigir as pastas antigas e aceita um ZIP local. O launcher no código-fonte usa as releases de veronezz/Swap2-Native-Mali. APKs anteriores à mudança precisam de uma atualização manual.
+
+## G35R1 · Atualizador Mali
+
+- Android ARM64, pacote `com.swap2maliv1`, versão `0.2.5.36-beta`, código 40.
+- O atualizador consulta as releases de [veronezz/Swap2-Native-Mali](https://github.com/veronezz/Swap2-Native-Mali/releases). A primeira atualização da G35 é manual. A instalação exige o mesmo certificado. Guarde os saves antes de atualizar. O Android pode recusar a volta ao código 39.
+- O núcleo gráfico e os perfis da G35 foram mantidos. O teste no Edge 60 Pro foi feito com a G35 B. A G35R1 ainda precisa de confirmação no aparelho.
+- [Fontes da migração](../mali-g35r1/README.md). SHA-256 do APK enviado pelo mantenedor — `ab2b5de5cba61ab2e5cf024c5329fac9324b7b3e5e9aa88873606dd6585d57e4`.

@@ -1,6 +1,6 @@
 # Swap2-Native-Mali
 
-[**Releases Mali**](https://github.com/veronezz/Swap2-Native-Mali/releases) · [Histórico V1–G35](mali-g35/CHANGELOG.md) · [Fontes e testes](mali-g35/) · [Guia de overlays](mali-g35/OVERLAYS.md)
+[**G35R1 · APK Android ARM64**](https://github.com/veronezz/Swap2-Native-Mali/releases/tag/v0.2.5.36-beta) · [**Releases Mali**](https://github.com/veronezz/Swap2-Native-Mali/releases) · [Histórico V1–G35R1](mali-g35/CHANGELOG.md) · [Fontes e testes](mali-g35/) · [Guia de overlays](mali-g35/OVERLAYS.md)
 
 Fork experimental de [Swap2-Native](https://github.com/mamcjr/Swap2-Native) para GPUs Arm Mali em Android ARM64.
 
