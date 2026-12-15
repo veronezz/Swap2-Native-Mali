@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Questions, ideas and phone reports that work
-    url: https://github.com/mamcjr/Swap2-Native/discussions
-    about: Ask, suggest a game or a feature, or tell which phone and driver it runs on. Issues are for problems, with the form.
-  - name: Install and use
-    url: https://github.com/mamcjr/Swap2-Native#readme
-    about: What you need, the games and versions that run, and how to add a game.
+  - name: Swap2 Native Mali releases
+    url: https://github.com/veronezz/Swap2-Native-Mali/releases
+    about: Download published builds and read version notes.
+  - name: Mali setup
+    url: https://github.com/veronezz/Swap2-Native-Mali#readme
+    about: Tested hardware, installation and local overlays.

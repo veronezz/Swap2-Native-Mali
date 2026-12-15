@@ -1,37 +1,40 @@
 # Swap2-Native-Mali
 
-Experimental fork of [mamcjr/Swap2-Native](https://github.com/mamcjr/Swap2-Native) for Android ARM64. The development target is the Motorola Edge 60 Pro with Mali-G615 MC6.
+[**Releases Mali**](https://github.com/veronezz/Swap2-Native-Mali/releases) · [Histórico V1–G35](mali-g35/CHANGELOG.md) · [Fontes e testes](mali-g35/) · [Guia de overlays](mali-g35/OVERLAYS.md)
 
-**[G35 sources and integration notes](mali-g35/README.md) · [Changelog / Histórico V1–G35](mali-g35/CHANGELOG.md)**
+Fork experimental de [Swap2-Native](https://github.com/mamcjr/Swap2-Native) para GPUs Arm Mali em Android ARM64.
 
-### Estado da versão Mali
+## Teste no Motorola Edge 60 Pro
 
-A pasta [mali-g35](mali-g35/) reúne os fontes experimentais, os testes e os perfis de desempenho. A compilação padrão da raiz continua usando o projeto original. A G35 ainda precisa de validação no aparelho. Nenhum APK Mali foi publicado nesta etapa.
+| Aparelho | Sistema e GPU | Teste da G35 |
+|---|---|---|
+| Motorola Edge 60 Pro | Android 17, Mali-G615 MC6, 11,2 GiB de RAM reportados | Ocarina of Time, atualização 131072, MaliSX2 0.7.0 Valhall Fix v3, perfil B, cena 720p |
 
-- A G34R1 chegou ao jogo com HUD e névoa. Ainda há pausas ao mostrar novas áreas, pressão de memória e falhas visuais.
-- A G35 prioriza cinco pares de shaders observados em pausas longas. Os perfis A, B e C isolam os testes de sincronização e descarte de imagens.
-- O utilitário de overlays confere arquivos locais por SHA-256 e mantém a ordem de prioridade. Cada usuário precisa fornecer os próprios arquivos.
+A execução de 15/12/2026 confirmou a união dos overlays e a espera a cada 12 partes. Houve quedas de FPS e alerta térmico. A sessão terminou por ação do usuário. Os resultados em Snapdragon abaixo são do projeto original.
 
-### Build status
+## Instalação e atualizações
 
-G35 is a development snapshot. The root build, instructions, release links, device results and sponsorship information below belong to the upstream project. The Mali changes are staged separately for integration. No game assets, personal signing keys or device logs are included in the G35 snapshot.
+Use a página de [releases deste fork](https://github.com/veronezz/Swap2-Native-Mali/releases) e confira as notas da versão. Guarde um backup dos saves. O pacote Mali é `com.swap2maliv1`. O APK G35 original foi gerado antes da mudança do atualizador. A primeira migração para uma compilação com o novo atualizador é manual e requer a mesma assinatura. As próximas versões devem usar tags numéricas crescentes, como `v0.2.5.36-beta`.
 
----
+The G35 sources and tests are staged in [mali-g35](mali-g35/). The root launcher now checks this fork for APK releases. Building the root alone does not include all G35 native and UI changes. See the [overlay guide](mali-g35/OVERLAYS.md) for local setup. No game assets are distributed.
 
-## Upstream README
+## Apoie o desenvolvimento Mali
 
-# Swap2-Native
+Contribuições opcionais para o trabalho de **veronezz neste fork**. A chave abaixo pertence à campanha do fork Mali, separada do projeto original.
 
-[![Discord](https://img.shields.io/badge/Discord-Mamcjr%20Ports-5865F2?logo=discord&logoColor=white)](https://discord.gg/XvfThEkx8S)
+**Pix · chave aleatória**  
+`805362c2-16bb-402b-9fd1-a0e9dbf79825`
+
+## Documentação do projeto original
 
 Play your own copies of Nintendo Switch 2 games natively on Android phones.
 
-It is not an emulator: the game's own ARM64 code runs directly on the phone's CPU (rewritten only where Android's kernel requires it), a host answers the Switch 2's system calls and services, the game's NVN2 graphics commands are replayed on Vulkan, and its shaders are translated to SPIR-V, offline on a computer or on the phone itself. The app is `com.swap2native`; one APK runs every game.
+It is not an emulator: the game's own ARM64 code runs directly on the phone's CPU (rewritten only where Android's kernel requires it), a host answers the Switch 2's system calls and services, the game's NVN2 graphics commands are replayed on Vulkan, and its shaders are translated to SPIR-V, offline on a computer or on the phone itself. The app is `com.swap2maliv1`; one APK runs every game.
 
 Forked from Banana Native v0.1.1 by moceure, itself built on nxnative by seedds (MIT).
 
 > [!CAUTION]
-> Only download the app from this repository's [Releases](https://github.com/mamcjr/Swap2-Native/releases). Copies elsewhere are not made here.
+> Only download the app from this repository's [Releases](https://github.com/veronezz/Swap2-Native-Mali/releases). Copies elsewhere are not made here.
 
 > [!IMPORTANT]
 > Experimental. Most of this code was written with AI coding assistants and tested by hand on two phones. Expect bugs, heat and slowdowns.
@@ -57,22 +60,25 @@ A dump of another game build is refused by the build check, with a message that 
 
 ## Tested phones
 
+The Mali row is from this fork. Snapdragon rows are upstream results.
+
 | Phone | Chip | Tested with |
 |---|---|---|
+| Motorola Edge 60 Pro | Dimensity 8300 series · Mali-G615 MC6 | Android 17 · MaliSX2 Valhall Fix v3 · G35 profile B |
 | POCO F7 Ultra | Snapdragon 8 Elite (Adreno 830) | Qualcomm system driver, [Swap2-Turnip](https://github.com/mamcjr/Swap2-Turnip/releases/latest), or Turnip Gen8 from the app's driver download |
 | RedMagic 11 Air | Snapdragon 8 Elite (Adreno 830) | used to prepare Zelda: Ocarina of Time (2026-11-07); driver not recorded |
 
-Other phones are untested. Settings › **Readiness check** says what a phone lacks before a game starts (for example a driver without placed memory maps, which some Qualcomm drivers lack: Settings › GPU driver installs a Turnip).
+Settings › **Readiness check** says what a phone lacks before a game starts (for example a driver without placed memory maps, which some Qualcomm drivers lack: Settings › GPU driver installs a Turnip).
 
 ## What you need
 
-- Android 13 or newer on a 64-bit phone with a Snapdragon (Adreno) GPU and 12-16 GB of RAM.
+- Android 13 or newer on a 64-bit phone with a compatible Vulkan GPU. The experimental Mali test device is listed above.
 - Your own game, dumped from your own console: a dump folder (`base/`, `updates/<version>/`, `dlc/<title ID>/<n>/`) or a `.nup` file ([android/NUP.md](android/NUP.md)). No keys or firmware are needed or used.
 - Free space for the preparation: the dump is read in place; a game's pack and shader library take hundreds of MB to a few GB, and Prepare needs a few GB more while it runs.
 
 ## Install
 
-1. Download the APK from [Releases](https://github.com/mamcjr/Swap2-Native/releases) and install it.
+1. Download the APK from [Releases](https://github.com/veronezz/Swap2-Native-Mali/releases) and install it.
 2. Open **Swap2-Native** and allow **All files access** (the app reads your games from shared storage).
 3. Optional: Settings › **GPU driver** to pick the system driver or install a Turnip, and Settings › **Readiness check**. On Adreno, the Turnip we recommend is **[Swap2-Turnip](https://github.com/mamcjr/Swap2-Turnip/releases/latest)**, our own build of Mesa's driver. It compiles shaders that fail on other Turnip builds and has faster subgroup shuffles. Download its zip and pick it under GPU driver.
 
@@ -99,7 +105,7 @@ A phone that should not translate shaders can import them instead: the game's �
 | `Switch2/Shaders/` | shader zips from Export shaders… |
 | `Switch2/profiles/<title ID>/` | a profile for a game the APK does not carry |
 
-Prepared packs and saves stay in the app's own storage (`Android/data/com.swap2native/files/packs` and `saves`); a game's ⋯ menu backs saves up to `Switch2/save-backups/<title ID>/` and exports or imports them. Details: [android/README.md, The Switch2 folder](android/README.md#the-switch2-folder).
+Prepared packs and saves stay in the app's own storage (`Android/data/com.swap2maliv1/files/packs` and `saves`); a game's ⋯ menu backs saves up to `Switch2/save-backups/<title ID>/` and exports or imports them. Details: [android/README.md, The Switch2 folder](android/README.md#the-switch2-folder).
 
 A pack can also be made on a computer with `scripts/pack_android.py` and copied to `Switch2/Work/<title ID>/android-pack` ([android/README.md, Pack a game](android/README.md#pack-a-game)).
 
@@ -122,24 +128,6 @@ A pack can also be made on a computer with `scripts/pack_android.py` and copied 
 
 See [android/README.md, Build the APK](android/README.md#build-the-apk). Release keys are never in this repository.
 
-## Support the project
-
-Swap2-Native is a free, independent project. If you enjoy it and would like to support its development, you can
-sponsor me on GitHub, Ko-fi, Buy Me a Coffee or via **Pix**. Your support helps me dedicate time to fixing bugs, improving performance and compatibility, and
-working on future releases. Sponsorship is entirely optional: it does not unlock features or guarantee specific fixes.
-Bug reports, device tests, and contributions are also greatly appreciated.
-
-Current goal: buy a **POCO X7 Pro ($455)**, a test device equipped with a MediaTek Dimensity SoC and Mali GPU to improve testing and optimize performance across all our ports (BOTWRecompAndroid, TOTKDroid, LASRecompAndroid, and Swap2-Native). The badge below shows total donations received across all platforms; I update it by hand.
-
-[![POCO X7 Pro goal](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmamcjr%2FBOTWRecompAndroid%2Fmain%2F.github%2Fdonation-goal.json&query=%24.raised&prefix=%24&color=2EA043&logo=xiaomi&logoColor=white&label=POCO%20X7%20Pro%20goal&suffix=%20%2F%20%24455)](https://github.com/mamcjr/BOTWRecompAndroid/blob/main/.github/donation-goal.json)
-
-[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-on%20GitHub-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/mamcjr)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-mamcjr-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/mamcjr)
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-mamcjr-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/mamcjr)
-[![Pix](https://img.shields.io/badge/Pix-Random%20Key-32BCAD?logo=pix&logoColor=white)](#support-the-project)
-
-> **Pix (Brazil only — random key):** `6c326b56-6caf-4c3a-bcf7-1fa8ad2abd16`
-
 ## Credits and licence
 
 - **[Banana Native](https://github.com/moceure/BananaNative)** by moceure: the direct upstream. Swap2-Native is a fork of its v0.1.1 (commit `d154da1`): the Android host and launcher.
@@ -148,11 +136,11 @@ Current goal: buy a **POCO X7 Pro ($455)**, a test device equipped with a MediaT
 - **AMD FidelityFX FSR 1** (MIT), [dm/third_party/fidelityfx-fsr1](dm/third_party/fidelityfx-fsr1/README.md).
 - Other third-party code and its licences: [dm/third_party](dm/third_party/README.md).
 
-The Android app is **GPL-3.0-or-later** as a whole ([android/NOTICE.md](android/NOTICE.md)); each release is built from its tagged commit. nxnative's own files keep their MIT licence ([LICENSE](LICENSE)).
+The Android app is **GPL-3.0-or-later** as a whole ([android/NOTICE.md](android/NOTICE.md)). nxnative's own files keep their MIT licence ([LICENSE](LICENSE)).
 
 Nintendo Switch, The Legend of Zelda, Mario Kart, Donkey Kong and Pokémon are trademarks of their owners; this project is not affiliated with or endorsed by Nintendo. It contains no game code, keys or assets: you need your own legally dumped games.
 
-Problems: open an [issue](https://github.com/mamcjr/Swap2-Native/issues/new/choose) with the form. Questions and phone reports: [Discussions](https://github.com/mamcjr/Swap2-Native/discussions).
+For Mali test reports, include the app version, driver, device and reproduction steps. Remove private paths from logs before sharing.
 
 ## Upstream
 

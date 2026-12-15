@@ -41,7 +41,7 @@ final class UpdateCheck {
                 "https://" + GITHUB_HOST + "/" + repo + "/releases", GITHUB_HOST, "objects.githubusercontent.com", "release-assets.githubusercontent.com");
     }
 
-    static final String REPO = "mamcjr/Swap2-Native";
+    static final String REPO = "veronezz/Swap2-Native-Mali";
     static final Source SOURCE = github(REPO);
 
     /** One release: tag_name, draft, prerelease, body and its assets, and the source that listed it */

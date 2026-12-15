@@ -24,7 +24,7 @@ public final class UpdateCheckJvmTest {
 
     static UpdateCheck.Asset apk(String tag) {
         String t = tag.startsWith("v") ? tag.substring(1) : tag;
-        return new UpdateCheck.Asset("swap2-native-" + t + ".apk", "https://github.com/mamcjr/Swap2-Native/releases/download/" + tag + "/swap2-native-" + t + ".apk", 121312436, "sha256:" + HEX);
+        return new UpdateCheck.Asset("swap2-native-" + t + ".apk", "https://github.com/veronezz/Swap2-Native-Mali/releases/download/" + tag + "/swap2-native-" + t + ".apk", 121312436, "sha256:" + HEX);
     }
     static UpdateCheck.Release rel(String tag, boolean draft, boolean pre, UpdateCheck.Asset... as) { return new UpdateCheck.Release(tag, draft, pre, "notes of " + tag, Arrays.asList(as)); }
     static String pick(int[] cur, UpdateCheck.Release... rs) { UpdateCheck.Update u = UpdateCheck.pick(Arrays.asList(rs), cur); return u == null ? null : u.tag(); }
@@ -117,6 +117,7 @@ public final class UpdateCheckJvmTest {
         eq(null, v(UpdateCheck.tagVersion("v0.2.3 beta")), "text after a space");
         eq(null, v(UpdateCheck.tagVersion("")), "empty");
         eq(null, v(UpdateCheck.tagVersion(null)), "null");
+        eq(1, UpdateCheck.compare(UpdateCheck.tagVersion("v0.2.5.36-beta"), UpdateCheck.appVersion("0.2.5.35-beta")), "Mali numeric update");
         eq("0.2.3", v(UpdateCheck.appVersion("0.2.3-beta")), "the app's versionName");
         eq(null, v(UpdateCheck.appVersion("0.1-bringup")), "the test app's: no check");
         eq(null, v(UpdateCheck.appVersion("0.1.1234567")), "a part of more than six digits");
@@ -137,7 +138,7 @@ public final class UpdateCheckJvmTest {
         eq("v0.2.10-beta", pick(cur, rel("v0.2.9-beta", false, true, apk("v0.2.9-beta")), rel("v0.2.10-beta", false, true, apk("v0.2.10-beta")), rel("v0.2.4-beta", false, true, apk("v0.2.4-beta"))), "the highest whatever the order");
         eq("v0.2.2.1-beta", pick(cur, rel("v0.2.2.1-beta", false, true, apk("v0.2.2.1-beta"))), "a four-part hotfix above its base");
         eq("v0.2.4-beta", pick(cur, rel("nightly", false, true, apk("nightly")), rel("v0.2.4-beta", false, true, apk("v0.2.4-beta"))), "names skipped");
-        UpdateCheck.Asset zip = new UpdateCheck.Asset("swap2-native-0.2.6-beta-source.zip", "https://github.com/mamcjr/Swap2-Native/releases/download/v0.2.6-beta/swap2-native-0.2.6-beta-source.zip", 10, "sha256:" + HEX);
+        UpdateCheck.Asset zip = new UpdateCheck.Asset("swap2-native-0.2.6-beta-source.zip", "https://github.com/veronezz/Swap2-Native-Mali/releases/download/v0.2.6-beta/swap2-native-0.2.6-beta-source.zip", 10, "sha256:" + HEX);
         eq("v0.2.4-beta", pick(cur, rel("v0.2.6-beta", false, true, zip), rel("v0.2.5-beta", false, true), rel("v0.2.4-beta", false, true, apk("v0.2.4-beta"))), "a release without an APK is skipped");
         UpdateCheck.Asset http = new UpdateCheck.Asset("x.apk", "http://github.com/x.apk", 10, null);
         eq(null, pick(cur, rel("v0.2.6-beta", false, true, http)), "an APK without an https link is skipped");
@@ -160,8 +161,8 @@ public final class UpdateCheckJvmTest {
 
         // asset hosts
         UpdateCheck.Source s = UpdateCheck.SOURCE;
-        eq("https://api.github.com/repos/mamcjr/Swap2-Native/releases?per_page=10", s.api, "the list, not /releases/latest (every release is a pre-release)");
-        eq(true, UpdateCheck.allowedAsset("https://github.com/mamcjr/Swap2-Native/releases/download/v0.2.3-beta/swap2-native-0.2.3-beta.apk", s), "github.com");
+        eq("https://api.github.com/repos/veronezz/Swap2-Native-Mali/releases?per_page=10", s.api, "the list, not /releases/latest (every release is a pre-release)");
+        eq(true, UpdateCheck.allowedAsset("https://github.com/veronezz/Swap2-Native-Mali/releases/download/v0.2.3-beta/swap2-native-0.2.3-beta.apk", s), "github.com");
         eq(false, UpdateCheck.allowedAsset("https://github.com.evil.org/x.apk", s), "a host that only starts with an allowed one");
         eq(false, UpdateCheck.allowedAsset("https://user@github.com/x.apk", s), "no user part");
         eq(false, UpdateCheck.allowedAsset("https://github.com:8443/x.apk", s), "no other port");

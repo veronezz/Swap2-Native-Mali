@@ -1,25 +1,49 @@
-"""Merge only known files, preserving first-match priority and all source folders."""
-import hashlib,json,sys,shutil,tempfile
+"""Rebuild or verify the G35 ROMFS overlay using local files only."""
+import argparse,hashlib,json,shutil,tempfile,zipfile
 from pathlib import Path
-def merge(download):
+from contextlib import nullcontext
+def validate(dst, manifest):
+    root=dst/'romfs'
+    if dst.is_symlink() or root.is_symlink() or not root.is_dir():raise ValueError('Pasta romfs ausente ou inválida')
+    names=set()
+    for f in root.rglob('*'):
+        if f.is_symlink():raise ValueError('Link inesperado: '+str(f))
+        if f.is_file():names.add(f.relative_to(root).as_posix())
+    if names!=set(manifest):
+        raise ValueError('Arquivos divergentes: '+str(sorted(names.symmetric_difference(manifest))[:5]))
+    for rel,(_,digest) in manifest.items():
+        if hashlib.sha256((root/rel).read_bytes()).hexdigest()!=digest:raise ValueError('Hash diferente: '+rel)
+    marker=dst/'ok35'
+    if marker.is_symlink() or marker.read_bytes()!=b'G35 286\n':raise ValueError('Marcador ok35 inválido')
+def merge(download,archive=None,verify=False):
     manifest=json.loads(Path(__file__).with_name('overlay35.json').read_text())
+    if len(manifest)!=286:raise ValueError('Manifesto incompleto')
+    for rel,(name,digest) in manifest.items():
+        if any(Path(p).is_absolute() or '..' in Path(p).parts or '\\' in p for p in [rel,name]):raise ValueError(name)
     dst=download/'Mali35'
-    if len(manifest)!=286: raise ValueError('Manifesto incompleto')
-    with tempfile.TemporaryDirectory(dir=download) as tmp:
-        stage=Path(tmp)/'Mali35'
-        for rel,(name,digest) in manifest.items():
-            if any(Path(p).is_absolute() or '..' in Path(p).parts for p in [rel,name]):raise ValueError(name)
-            src=download/name
-            target=stage/'romfs'/rel
-            target.parent.mkdir(parents=True,exist_ok=True)
-            shutil.copyfile(src,target)
-            if hashlib.sha256(target.read_bytes()).hexdigest()!=digest:
-                raise ValueError('Arquivo diferente da base. Preservado original: '+str(src))
-        (stage/'ok35').write_text('G35 286\n')
-        if dst.exists():
-            def snapshot(d):
-                return {p.relative_to(d):hashlib.sha256(p.read_bytes()).digest() for p in d.rglob('*') if p.is_file()}
-            if snapshot(dst)!=snapshot(stage):raise ValueError('Mali35 existente diverge. Renomeie para preservar.')
-        else:stage.rename(dst)
-    print('Mali35 verificado. 286 arquivos. Originais preservados.')
-if __name__=='__main__': merge(Path(sys.argv[1] if len(sys.argv)>1 else '/sdcard/Download'))
+    if dst.exists() or verify:
+        validate(dst,manifest)
+    else:
+        with tempfile.TemporaryDirectory(dir=download) as tmp, (zipfile.ZipFile(archive) if archive else nullcontext()) as z:
+            stage=Path(tmp)/'Mali35'
+            for rel,(name,digest) in manifest.items():
+                out=stage/'romfs'/rel
+                out.parent.mkdir(parents=True,exist_ok=True)
+                if z:
+                    if z.namelist().count(name)!=1:raise ValueError('Entrada ausente ou duplicada: '+name)
+                    with z.open(name) as src,out.open('xb') as f:shutil.copyfileobj(src,f)
+                else:shutil.copyfile(download/name,out)
+            (stage/'ok35').write_bytes(b'G35 286\n')
+            validate(stage,manifest)
+            if dst.exists():raise FileExistsError(dst)
+            stage.rename(dst)
+    print('Mali35 OK. 286 arquivos verificados. Originais preservados.')
+if __name__=='__main__':
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('download',nargs='?',type=Path,default=Path('/sdcard/Download'))
+    group=cli.add_mutually_exclusive_group()
+    group.add_argument('--zip',type=Path)
+    group.add_argument('--verificar',action='store_true')
+    a=cli.parse_args()
+    try:merge(a.download,a.zip,a.verificar)
+    except (OSError,ValueError,zipfile.BadZipFile) as e:cli.error(str(e))

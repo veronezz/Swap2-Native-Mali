@@ -53,7 +53,7 @@ import java.util.Map;
 import javax.net.ssl.HttpsURLConnection;
 
 /**
- * The in-app updater (release app only, com.swap2native: BuildConfig.NX_PLAY). Once per app start (a new process: not on a resume or a rotation), Home asks
+ * The in-app updater (release app only, com.swap2maliv1: BuildConfig.NX_PLAY). Once per app start (a new process: not on a resume or a rotation), Home asks
  * GitHub's releases list of UpdateCheck.REPO (through a URL with a fresh cache-busting query parameter and Cache-Control: no-cache); when a release is newer
  * than this app (UpdateCheck.pick) a dialog shows its notes (ReleaseNotes, styled here) with Update and Later. Update downloads the release's own APK through
  * its browser_download_url (only on GitHub's hosts) into the cache, checks its size and the SHA-256 GitHub gives, and installs it with PackageInstaller
