@@ -1,3 +1,25 @@
+# Swap2-Native-Mali
+
+Experimental fork of [mamcjr/Swap2-Native](https://github.com/mamcjr/Swap2-Native) for Android ARM64. The development target is the Motorola Edge 60 Pro with Mali-G615 MC6.
+
+**[G35 sources and integration notes](mali-g35/README.md) · [Changelog / Histórico V1–G35](mali-g35/CHANGELOG.md)**
+
+### Estado da versão Mali
+
+A pasta [mali-g35](mali-g35/) reúne os fontes experimentais, os testes e os perfis de desempenho. A compilação padrão da raiz continua usando o projeto original. A G35 ainda precisa de validação no aparelho. Nenhum APK Mali foi publicado nesta etapa.
+
+- A G34R1 chegou ao jogo com HUD e névoa. Ainda há pausas ao mostrar novas áreas, pressão de memória e falhas visuais.
+- A G35 prioriza cinco pares de shaders observados em pausas longas. Os perfis A, B e C isolam os testes de sincronização e descarte de imagens.
+- O utilitário de overlays confere arquivos locais por SHA-256 e mantém a ordem de prioridade. Cada usuário precisa fornecer os próprios arquivos.
+
+### Build status
+
+G35 is a development snapshot. The root build, instructions, release links, device results and sponsorship information below belong to the upstream project. The Mali changes are staged separately for integration. No game assets, personal signing keys or device logs are included in the G35 snapshot.
+
+---
+
+## Upstream README
+
 # Swap2-Native
 
 [![Discord](https://img.shields.io/badge/Discord-Mamcjr%20Ports-5865F2?logo=discord&logoColor=white)](https://discord.gg/XvfThEkx8S)
