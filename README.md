@@ -1,24 +1,27 @@
 # Swap2-Native-Mali
 
-[**G35R1 · APK Android ARM64**](https://github.com/veronezz/Swap2-Native-Mali/releases/tag/v0.2.5.36-beta) · [**Gerador de overlays G35R1**](https://github.com/veronezz/Swap2-Native-Mali/releases/download/v0.2.5.36-beta/Mali35-Overlay-Tools.zip) · [**Releases Mali**](https://github.com/veronezz/Swap2-Native-Mali/releases) · [Histórico V1–G35R1](mali-g35/CHANGELOG.md) · [Fontes e testes](mali-g35/) · [Guia de overlays](mali-g35/OVERLAYS.md)
+## [Swap 2 Mali 3.0 · G59 Beta](https://github.com/veronezz/Swap2-Native-Mali/releases/tag/v3.0-beta)
+
+[**APK Android ARM64**](https://github.com/veronezz/Swap2-Native-Mali/releases/download/v3.0-beta/Swap2-Mali-3.0-G59.apk) · [**Driver Valhall Fix v3**](https://github.com/veronezz/Swap2-Native-Mali/releases/download/v3.0-beta/malisx2-0.7.0-valhall-fix-v3.zip) · [SHA-256](https://github.com/veronezz/Swap2-Native-Mali/releases/download/v3.0-beta/SHA256SUMS) · [Todas as versões](https://github.com/veronezz/Swap2-Native-Mali/releases)
 
 Fork experimental de [Swap2-Native](https://github.com/mamcjr/Swap2-Native) para GPUs Arm Mali em Android ARM64.
 
-## Teste no Motorola Edge 60 Pro
+### Primeiros passos
 
-| Aparelho | Sistema e GPU | Teste da G35 |
-|---|---|---|
-| Motorola Edge 60 Pro | Android 17, Mali-G615 MC6, 11,2 GiB de RAM reportados | Ocarina of Time, atualização 131072, MaliSX2 0.7.0 Valhall Fix v3, perfil B, cena 720p |
+1. Faça backup dos saves e instale o APK. Quem usa o pacote `com.swap2maliv1` com a mesma assinatura pode atualizar sem limpar os dados.
+2. Importe o ZIP do MaliSX2 0.7.0 Valhall Fix v3 sem descompactar e selecione o driver. Se já usa essa versão, mantenha a seleção. Créditos do driver a ARMSX2, bmdhacks e Mesa, com adaptações Valhall Native.
+3. Configure os seus arquivos do jogo e as permissões. Para Ocarina of Time (0400486024DEC000) com esse driver, **deixe o campo de variáveis vazio**. Desative os overlays Mali antigos instalados manualmente. A resolução fica no menu do aplicativo, que pode gerar uma pasta de cena automaticamente.
+4. Aguarde a preparação inicial. A primeira visita a cada área ainda pode ter travadas.
 
-A execução de 15/12/2026 confirmou a união dos overlays e a espera a cada 12 partes. Houve quedas de FPS e alerta térmico. A sessão terminou por ação do usuário. Os resultados em Snapdragon abaixo são do projeto original.
+### O que testar
 
-## Instalação e atualizações
+A G59 reúne o perfil automático, conversão interna de texturas compatíveis, recuperação de materiais, compilação assíncrona e mesh seletivo. A referência das builds anteriores é o Motorola Edge 60 Pro com Android 17 e Mali-G615 MC6. A validação em jogo da G59 está em andamento. Outros modelos Mali precisam de testes próprios.
 
-Cada atualização Mali deve trazer o APK e o ZIP de ferramentas de overlays na mesma página. Quem já tem a pasta compatível pode usar `python overlay35.py --verificar`. Para montar a pasta pela primeira vez, use os arquivos locais indicados no [guia](mali-g35/OVERLAYS.md). Consulte a [lista de publicação](RELEASE-MALI.md) para preparar uma nova versão.
+Ainda investigamos objetos e NPCs brilhantes ou invisíveis, quedas de FPS e um encerramento na entrada da Deku Tree em versão anterior. Consulte as [notas e bugs conhecidos](https://github.com/veronezz/Swap2-Native-Mali/releases/tag/v3.0-beta). Para relatar problemas, informe GPU, Android, driver, resolução, área e passos para reproduzir. Remova dados pessoais dos logs.
 
-Use a página de [releases deste fork](https://github.com/veronezz/Swap2-Native-Mali/releases) e confira as notas da versão. Guarde um backup dos saves. O pacote Mali é `com.swap2maliv1`. O APK G35 original foi gerado antes da mudança do atualizador. A primeira migração para uma compilação com o novo atualizador é manual e requer a mesma assinatura. As próximas versões devem usar tags numéricas crescentes, como `v0.2.5.36-beta`.
+### Histórico e fontes
 
-The G35 sources and tests are staged in [mali-g35](mali-g35/). The root launcher now checks this fork for APK releases. Building the root alone does not include all G35 native and UI changes. See the [overlay guide](mali-g35/OVERLAYS.md) for local setup. No game assets are distributed.
+A [G35R1](https://github.com/veronezz/Swap2-Native-Mali/releases/tag/v0.2.5.36-beta), o [guia de overlays](mali-g35/OVERLAYS.md) e os [fontes e testes G35](mali-g35/) são referências históricas. O código da raiz e os arquivos automáticos de código-fonte da tag não reproduzem sozinhos a G59. Para instalar, use o APK assinado. [Guia de publicação](RELEASE-MALI.md).
 
 ## Apoie o desenvolvimento Mali
 
